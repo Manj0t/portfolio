@@ -37,10 +37,6 @@ export const projects: Project[] = [
       "The first version recomputed every user's weight vector from scratch. It took over thirty seconds and put us past our platform usage limits. I rewrote it to apply <strong>incremental deltas</strong> only for the users whose interactions had actually changed, tracking previous interaction state so that status toggles stayed correct.",
       'Proving the two paths equivalent is what turned up the real problem. A non-linear activation made the stored weights non-additive, so deltas could not simply be summed. Moving that activation from write time to recommendation time fixed it. Recomputation dropped to under a second and the pipeline now runs every fifteen minutes inside quota.',
     ],
-    aside: {
-      heading: 'Why it matters to me.',
-      text: 'The interesting engineering was not the model. It was discovering that an optimization I had already shipped was quietly wrong, and being able to prove it.',
-    },
     links: [{ label: 'Source', href: 'https://github.com/Fomo-Find-Out-More-Often/fomo' }],
   },
 
@@ -57,10 +53,6 @@ export const projects: Project[] = [
       'The laptop, the Pi, and the desktop all joined one Tailscale network. From Indiana I would SSH into the Pi, send a <strong>Wake-on-LAN</strong> packet to wake the desktop, then SSH into it or open RustDesk to use the full screen. When I was done, I put it back to sleep over SSH.',
       'Most of the work was in the pieces that broke. Wake-on-LAN needed a BIOS setting and a NetworkManager script so it stayed enabled after a reboot. RustDesk could not connect to a login screen, so I set the desktop to log in automatically. Chrome Remote Desktop and x11vnc both failed on Ubuntu 24.04 before RustDesk worked.',
     ],
-    aside: {
-      heading: 'Why it is here.',
-      text: 'None of the tools are new, but every piece had to work together from another state, and I set it up and troubleshot it on my own.',
-    },
     links: [],
   },
 
@@ -76,10 +68,6 @@ export const projects: Project[] = [
       'My family runs a trucking operation, and every load comes with a rate confirmation PDF whose fields get retyped by hand into several pages of a factoring portal. Every broker formats theirs differently, so template matching does not survive contact with the real corpus.',
       'I am fine-tuning a vision language model on the documents we already have and building a Chrome extension that fills the portal from an upload. It is the thing I am actively working on right now, so there is no finished write-up yet.',
     ],
-    aside: {
-      heading: 'Why this one.',
-      text: 'It has a real user, a real recurring workflow, and a real document corpus with all the format drift that implies. That is rarer in a side project than it sounds.',
-    },
     links: [],
   },
 
@@ -96,10 +84,6 @@ export const projects: Project[] = [
       'The pipeline works. State and actions move between the two processes fast enough to step the environment in real time, which is the part I set out to build and the part I would do again.',
       'The agent itself never converged on anything useful. Rewards were too sparse, there was no long-horizon planning, and one run settled on a degenerate policy where it simply never jumped.',
     ],
-    aside: {
-      heading: 'Listed on purpose.',
-      text: 'Building the bridge taught me more about both runtimes than a working agent would have, and I would rather say what happened than let the title imply otherwise.',
-    },
     links: [{ label: 'Source', href: 'https://github.com/Manj0t/MinecraftAIMod' }],
   },
 ];
