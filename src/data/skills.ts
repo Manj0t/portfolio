@@ -20,4 +20,8 @@ export const skills: string[] = [
   'Pandas',
   'Selenium',
   'Ubuntu',
+  'Windows',
+  'Active Directory',
+  'UniFi',
+  'Tailscale',
 ];

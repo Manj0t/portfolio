@@ -7,14 +7,16 @@ function renderOrg(role: Role): string {
 }
 
 function renderRole(role: Role): string {
-  const points = role.points.map((point) => `<li>${esc(point)}</li>`).join('');
+  const points = role.points.length
+    ? `<ul>${role.points.map((point) => `<li>${esc(point)}</li>`).join('')}</ul>`
+    : '';
 
   return `
     <div class="xp-row rv">
       <div>
         <h3>${esc(role.title)}</h3>
         <div class="xp-org">${renderOrg(role)}</div>
-        <ul>${points}</ul>
+        ${points}
       </div>
       <div class="xp-when">${esc(role.period)}</div>
     </div>`;

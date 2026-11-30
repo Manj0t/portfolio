@@ -45,6 +45,26 @@ export const projects: Project[] = [
   },
 
   {
+    id: 'remote-access',
+    title: 'Remote access home lab',
+    status: 'live',
+    statusLabel: 'Home lab',
+    tagline:
+      'A way to use my GPU desktop in Las Vegas from Indiana for two months without leaving it running the whole time.',
+    stack: ['Tailscale', 'SSH', 'Wake-on-LAN', 'RustDesk', 'Raspberry Pi', 'Ubuntu'],
+    bodyHtml: [
+      'I was going to be in Indiana for a month or two and still wanted to train models, which needed the GPU in my desktop at home. Leaving the desktop on that whole time made no sense, so I wired a Raspberry Pi into the home router to stay on instead. It uses a small fraction of the power.',
+      'The laptop, the Pi, and the desktop all joined one Tailscale network. From Indiana I would SSH into the Pi, send a <strong>Wake-on-LAN</strong> packet to wake the desktop, then SSH into it or open RustDesk to use the full screen. When I was done, I put it back to sleep over SSH.',
+      'Most of the work was in the pieces that broke. Wake-on-LAN needed a BIOS setting and a NetworkManager script so it stayed enabled after a reboot. RustDesk could not connect to a login screen, so I set the desktop to log in automatically. Chrome Remote Desktop and x11vnc both failed on Ubuntu 24.04 before RustDesk worked.',
+    ],
+    aside: {
+      heading: 'Why it is here.',
+      text: 'None of the tools are new, but every piece had to work together from another state, and I set it up and troubleshot it on my own.',
+    },
+    links: [],
+  },
+
+  {
     id: 'freight-reader',
     title: 'Freight document reader',
     status: 'wip',

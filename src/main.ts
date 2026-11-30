@@ -4,6 +4,7 @@ import { projects } from './data/projects';
 import { experiments } from './data/experiments';
 import { experience } from './data/experience';
 import { involvement } from './data/involvement';
+import { certifications } from './data/certifications';
 import { skills } from './data/skills';
 
 import { renderProjects } from './components/projects';
@@ -31,6 +32,9 @@ function render(): void {
 
   const involvementList = mount('#involvementList');
   if (involvementList) renderExperience(involvementList, involvement);
+
+  const certificationList = mount('#certificationList');
+  if (certificationList) renderExperience(certificationList, certifications);
 
   const skillTrack = mount('#skillTrack');
   if (skillTrack) renderMarquee(skillTrack, skills);
